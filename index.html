@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pro JS Chess</title>
+    <link rel="stylesheet" href="chessstyle.css">
+</head>
+
+<body>
+
+    <div class="game-container" id="main-game">
+        <h1 class="title">Pro Chess</h1>
+
+        <div class="controls">
+            <div class="status" id="status">White's Turn</div>
+            <button id="undo-btn" class="action-btn undo">⟲ Undo</button>
+        </div>
+
+        <div class="board-wrapper">
+            <div id="chessboard" class="chessboard"></div>
+
+            <div id="promotion-modal" class="modal hidden">
+                <h3>Promote Pawn</h3>
+                <div class="promo-options" id="promo-options"></div>
+            </div>
+
+            <div id="game-over-modal" class="modal hidden">
+                <h2 id="winner-text">White Wins!</h2>
+                <div class="modal-buttons">
+                    <button id="new-game-btn" class="action-btn">New Game</button>
+                    <button id="quit-btn" class="action-btn quit">Quit</button>
+                </div>
+            </div>
+        </div>
+
+        <button id="reset-btn" class="action-btn reset">Reset Board</button>
+    </div>
+
+    <div id="quit-screen" class="hidden">
+        <h1>Thanks for Playing!</h1>
+        <p>Refresh the page to play again.</p>
+    </div>
+
+    <script src="chessscript.js"></script>
+</body>
+
+</html>

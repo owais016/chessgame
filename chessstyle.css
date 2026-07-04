@@ -1,0 +1,228 @@
+:root {
+    --light-square: #f0d9b5;
+    --dark-square: #b58863;
+    --highlight: rgba(123, 97, 255, 0.6);
+    --bg-color: #2c3e50;
+    --text-color: #ecf0f1;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    color: var(--text-color);
+    /* Mobile text selection prevent karega */
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.title {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 2.5rem);
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.status {
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+    font-weight: 600;
+    padding: 10px 15px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.board-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+}
+
+/* Fully Responsive Chessboard */
+.chessboard {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    /* Keeps it a perfect square */
+    border: min(2vw, 8px) solid #34495e;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    background-color: var(--dark-square);
+}
+
+.square {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: min(10vw, 45px);
+    /* Scales pieces automatically */
+    cursor: pointer;
+    transition: background-color 0.2s;
+    /* Fixes double tap zoom on mobile */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.light {
+    background-color: var(--light-square);
+    color: #000;
+}
+
+.dark {
+    background-color: var(--dark-square);
+    color: #000;
+}
+
+.selected {
+    background-color: var(--highlight) !important;
+}
+
+.in-check {
+    background-color: #e74c3c !important;
+}
+
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+        background-color: #e74c3c;
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.error-shake {
+    animation: shake 0.4s ease-in-out;
+}
+
+/* Modals */
+.modal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #34495e;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+    text-align: center;
+    z-index: 100;
+    width: 85%;
+    max-width: 350px;
+}
+
+.modal h2,
+.modal h3 {
+    margin-top: 0;
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.promo-options {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.promo-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 35px;
+    background-color: var(--light-square);
+    border: 2px solid #2c3e50;
+    border-radius: 8px;
+    cursor: pointer;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.promo-btn:hover {
+    background-color: var(--highlight);
+}
+
+.action-btn {
+    padding: 10px 15px;
+    font-size: clamp(0.9rem, 3vw, 1rem);
+    font-weight: bold;
+    color: white;
+    background-color: #3498db;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.action-btn:hover {
+    background-color: #2980b9;
+}
+
+.action-btn.undo {
+    background-color: #f39c12;
+}
+
+.action-btn.undo:hover {
+    background-color: #d68910;
+}
+
+.action-btn.reset {
+    background-color: #7f8c8d;
+}
+
+.action-btn.quit {
+    background-color: #e74c3c;
+}
+
+.action-btn.quit:hover {
+    background-color: #c0392b;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#quit-screen {
+    text-align: center;
+    padding: 20px;
+}
